@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.dev.piyush'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.dev.piyush"
+        minSdk 24
+        targetSdk 34
+        versionCode 3
+        versionName "1.2"
+    }
+
+    signingConfigs {
+        mycity {
+            storeFile file('mycity.jks')
+            storePassword 'mycity123'
+            keyAlias 'mycity'
+            keyPassword 'mycity123'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.mycity
+        }
+        debug {
+            signingConfig signingConfigs.mycity
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+}
