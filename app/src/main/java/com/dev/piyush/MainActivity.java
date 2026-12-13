@@ -3,6 +3,7 @@ package com.dev.piyush;
 import android.Manifest;
 import android.app.Activity;
 import android.content.pm.PackageManager;
+import android.webkit.ValueCallback;
 import android.webkit.PermissionRequest;
 import android.content.Intent;
 import android.net.Uri;
@@ -23,6 +24,8 @@ public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private WebView web;
     private PermissionRequest pendingReq;
+    private ValueCallback<Uri[]> fileCb;
+    private static final int REQ_FILE = 88;
     private static final int REQ_MIC = 77;
 
     @Override
@@ -75,6 +78,29 @@ public class MainActivity extends Activity {
                 });
             }
 
+            // Sticker ke liye "Phone se photo chuno": gallery/files ka picker kholta hai
+            @Override
+            public boolean onShowFileChooser(WebView w, ValueCallback<Uri[]> callback, FileChooserParams params) {
+                if (fileCb != null) fileCb.onReceiveValue(null);
+                fileCb = callback;
+                Intent i;
+                try {
+                    i = params.createIntent();
+                } catch (Exception e) {
+                    i = new Intent(Intent.ACTION_GET_CONTENT);
+                    i.addCategory(Intent.CATEGORY_OPENABLE);
+                    i.setType("image/*");
+                }
+                try {
+                    startActivityForResult(i, REQ_FILE);
+                } catch (Exception e) {
+                    fileCb.onReceiveValue(null);
+                    fileCb = null;
+                    return false;
+                }
+                return true;
+            }
+
             @Override
             public void onPermissionRequestCanceled(PermissionRequest request) {
                 if (pendingReq == request) pendingReq = null;
@@ -105,6 +131,16 @@ public class MainActivity extends Activity {
         });
 
         web.loadUrl("https://" + HOST + "/assets/index.html");
+    }
+
+    @Override
+    protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        if (req == REQ_FILE && fileCb != null) {
+            Uri[] r = WebChromeClient.FileChooserParams.parseResult(res, data);
+            fileCb.onReceiveValue(r);
+            fileCb = null;
+        }
     }
 
     @Override
