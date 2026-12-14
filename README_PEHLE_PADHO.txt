@@ -38,3 +38,11 @@ Firebase console > Realtime Database > Rules me mp aur rooms login wale users ke
 (Agar tumhare rules me mp pehle se isi tarah khula hai to kuch nahi badalna.)
 Voice call free TURN server (openrelay) use karti hai. Kisi kisi network par call na lage to apna TURN
 server ID/password MyCityGame ke game file me ICE list me daalna padega.
+
+V68 me naya kya hai
+- Garage me har chiz ka alag rate: colour, paint type, alloys, stickers, text/photo sticker, spoiler, sheesha colour/tint,
+  stance, neon, engine tuning, body kit. Ek baar paise dekar unlock karo, phir hamesha free.
+- Lock/Unlock button ab sirf car ke andar aata hai, naye logo ke saath.
+- PIYUSH_ADMIN_PANEL.html: bina login ka realtime admin panel (browser me seedha kholo).
+  Firebase Realtime Database Rules me ye add karo (baaki rules waise hi rehne do):
+      "admin": { ".read": true, ".write": true }
